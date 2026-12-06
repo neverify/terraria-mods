@@ -1,6 +1,7 @@
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Graphics.Light;
+using Terraria.Map;
 
 namespace FullBright.CustomLighting;
 
@@ -28,6 +29,7 @@ internal sealed class FullBrightLightingEngine : ILightingEngine
     public void UpdateMinimap()
     {
         var area = Rectangle.Intersect(_area, new Rectangle(0, 0, Main.maxTilesX, Main.maxTilesY));
+        area = Rectangle.Intersect(area, MapHelper.sceneArea);
 
         for (int x = area.Left; x < area.Right; x++)
         {
