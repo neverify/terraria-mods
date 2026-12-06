@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Crash when approaching the world border under specific circumstances.
+
 ## [2.0.0-alpha.1] - 2026-11-06
 
 ### Added
