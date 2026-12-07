@@ -28,8 +28,8 @@ internal static class DropAttempt
         }
 
         // Drop occurred.
+        dropCycle = dropState.NextDropCycle;
         dropState.AdvanceCycle();
-        dropCycle = dropState.NextDropCycle - 1;
         return true;
     }
 
