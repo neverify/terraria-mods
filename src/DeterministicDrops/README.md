@@ -16,7 +16,9 @@ The mod supports all types of NPC drops. Normal drops will simply drop a single 
 
 The drop logic attempts to follow vanilla as closely as possible, trying to not be too blatant. However, the amount of randomization is a personal preference question, so my take on how the drops should be distributed might not align with everyone's opinions. Making drops NPC-agnostic is an example of an opinionated design choice. The average drop rates are _exactly_ the same as vanilla, though. Any discrepancy is considered a bug.
 
-The mod is built for **Terraria 1.4.5.8** and requires **TerrariaModder 0.4.1**. The mod probably does not work in multiplayer.
+The mod features a debug option that logs the internal state of the drop engine. Enabling this option and looking at the logs can be helpful in case you think the mod is not working correctly. It can also just be interesting to see how the mod actually works.
+
+The mod is built for **Terraria 1.4.6.2** and requires **TerrariaModder 0.4.4**. The mod does not work in multiplayer.
 
 ## Configuration
 
@@ -31,6 +33,10 @@ When this option is enabled, kills count towards the progress of each item, and 
 Enable the deterministic item drop system for treasure bags.
 
 When this option is enabled, treasure bag drops are handled by the mod. When this setting is disabled, the vanilla system is used, effectively "pausing" the mod. You can't "miss" treasure bag drops due to this option being disabled.
+
+### Debug Logging
+
+Log internal state of the drop engine for each drop attempt.
 
 ## Technical Overview
 
@@ -63,3 +69,9 @@ In order to avoid having to store RNG state, the randomization logic is built to
 To preserve variance between the instances while staying deterministic the RNGs have to be seeded. Since the seed should be effectively unique for each combination of world seed, drop ID and cycle, a hash algorithm is used.
 
 The hash algorithm used in the mod is SplitMix64. It is an incredibly simple and fast hash algorithm with a high avalanche effect (small changes in input produce large changes in output). Since SplitMix64 is 64-bit, but the RNG used (`System.Random`) takes 32-bit seeds, the lower and upper 32 bits of the hash value are XOR'd to obtain a 32-bit seed.
+
+### Debugging
+
+The static `DropDebug` class stores instances of `DropDebugEntry` in a static stack. When a drop attempt begins, a new entry is added to the stack. The drop engine methods log internal state to the `DropDebugEntry` on top of the stack via `DropDebug.Current`. The system works even with the recursive nature of the extra drops system, as each new drop simply adds a new entry to the stack. Thus multiple entries can remain open at the same time.
+
+The actual debug log messages are formatted once the `DropDebugEntry.Complete()` method is called at the end of drop processing.
