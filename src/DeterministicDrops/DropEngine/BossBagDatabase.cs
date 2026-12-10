@@ -23,12 +23,12 @@ internal static class BossBagDatabase
             new(
                 new(s_devSets),
                 chanceDenominator: 8,
-                dropCondition: DropProcessor.DropCondition.CelebrationMK10
+                dropConditions: [DropCondition.AnyOf(SpecialSeed.CelebrationMK10)]
             ),
             new(
                 new(s_devSets),
                 chanceDenominator: 16,
-                dropCondition: DropProcessor.DropCondition.NotCelebrationMK10
+                dropConditions: [DropCondition.NoneOf(SpecialSeed.CelebrationMK10)]
             ),
         ];
 
@@ -86,25 +86,25 @@ internal static class BossBagDatabase
                 new(new(ItemID.UnholyArrow), minDropAmount: 20, maxDropAmount: 50),
                 new(
                     new(ItemID.CrimtaneOre),
-                    dropCondition: DropProcessor.DropCondition.Crimson,
+                    dropConditions: [DropCondition.AnyOf(WorldEvil.Crimson)],
                     minDropAmount: 30,
                     maxDropAmount: 90
                 ),
                 new(
                     new(ItemID.CrimsonSeeds),
-                    dropCondition: DropProcessor.DropCondition.Crimson,
+                    dropConditions: [DropCondition.AnyOf(WorldEvil.Crimson)],
                     minDropAmount: 1,
                     maxDropAmount: 3
                 ),
                 new(
                     new(ItemID.DemoniteOre),
-                    dropCondition: DropProcessor.DropCondition.Corruption,
+                    dropConditions: [DropCondition.AnyOf(WorldEvil.Corruption)],
                     minDropAmount: 30,
                     maxDropAmount: 90
                 ),
                 new(
                     new(ItemID.CorruptSeeds),
-                    dropCondition: DropProcessor.DropCondition.Corruption,
+                    dropConditions: [DropCondition.AnyOf(WorldEvil.Corruption)],
                     minDropAmount: 1,
                     maxDropAmount: 3
                 ),
@@ -120,25 +120,25 @@ internal static class BossBagDatabase
                     new(ItemID.DemoniteOre),
                     minDropAmount: 80,
                     maxDropAmount: 110,
-                    dropCondition: DropProcessor.DropCondition.NotMasterMode
+                    dropConditions: [DropCondition.NoneOf(WorldDifficulty.Master)]
                 ),
                 new(
                     new(ItemID.DemoniteOre),
                     minDropAmount: 110,
                     maxDropAmount: 135,
-                    dropCondition: DropProcessor.DropCondition.MasterMode
+                    dropConditions: [DropCondition.AnyOf(WorldDifficulty.Master)]
                 ),
                 new(
                     new(ItemID.ShadowScale),
                     minDropAmount: 20,
                     maxDropAmount: 40,
-                    dropCondition: DropProcessor.DropCondition.NotMasterMode
+                    dropConditions: [DropCondition.NoneOf(WorldDifficulty.Master)]
                 ),
                 new(
                     new(ItemID.ShadowScale),
                     minDropAmount: 30,
                     maxDropAmount: 50,
-                    dropCondition: DropProcessor.DropCondition.MasterMode
+                    dropConditions: [DropCondition.AnyOf(WorldDifficulty.Master)]
                 ),
             ]
         },
@@ -152,25 +152,25 @@ internal static class BossBagDatabase
                     new(ItemID.CrimtaneOre),
                     minDropAmount: 80,
                     maxDropAmount: 110,
-                    dropCondition: DropProcessor.DropCondition.NotMasterMode
+                    dropConditions: [DropCondition.NoneOf(WorldDifficulty.Master)]
                 ),
                 new(
                     new(ItemID.CrimtaneOre),
                     minDropAmount: 110,
                     maxDropAmount: 135,
-                    dropCondition: DropProcessor.DropCondition.MasterMode
+                    dropConditions: [DropCondition.AnyOf(WorldDifficulty.Master)]
                 ),
                 new(
                     new(ItemID.TissueSample),
                     minDropAmount: 20,
                     maxDropAmount: 40,
-                    dropCondition: DropProcessor.DropCondition.NotMasterMode
+                    dropConditions: [DropCondition.NoneOf(WorldDifficulty.Master)]
                 ),
                 new(
                     new(ItemID.TissueSample),
                     minDropAmount: 30,
                     maxDropAmount: 50,
-                    dropCondition: DropProcessor.DropCondition.MasterMode
+                    dropConditions: [DropCondition.AnyOf(WorldDifficulty.Master)]
                 ),
             ]
         },
@@ -220,7 +220,7 @@ internal static class BossBagDatabase
             [
                 new(
                     new(ItemID.DemonHeart),
-                    dropCondition: DropProcessor.DropCondition.NoDemonHeart
+                    dropConditions: [DropCondition.NoneOf(PlayerState.DemonHeart)]
                 ),
                 new(new(ItemID.Pwnhammer)),
                 new(new(ItemID.FleshMask), chanceDenominator: 7),
@@ -367,6 +367,7 @@ internal static class BossBagDatabase
                         ItemID.TempestStaff,
                         ItemID.Tsunami,
                         ItemID.EelWhip,
+                        ItemID.Kraken,
                     ])
                 ),
                 .. DevSets(),
@@ -420,7 +421,10 @@ internal static class BossBagDatabase
                 new(new(ItemID.GravityGlobe)),
                 new(new(ItemID.SuspiciousLookingTentacle)),
                 new(new(ItemID.LongRainbowTrailWings)),
-                new(new(ItemID.PortalGun), dropCondition: DropProcessor.DropCondition.NoPortalGun),
+                new(
+                    new(ItemID.PortalGun),
+                    dropConditions: [DropCondition.NoneOf(PlayerItem.PortalGun)]
+                ),
                 new(new(ItemID.BossMaskMoonlord), chanceDenominator: 7),
                 new(new(ItemID.MeowmereMinecart), chanceDenominator: 10),
                 new(new(ItemID.LunarOre), minDropAmount: 90, maxDropAmount: 110),

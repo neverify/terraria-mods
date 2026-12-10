@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
@@ -14,7 +15,7 @@ internal sealed class DropContext(
     int minDropAmount = 1,
     int maxDropAmount = 1,
     DropChance.LuckType luckType = DropChance.LuckType.None,
-    DropProcessor.DropCondition dropCondition = DropProcessor.DropCondition.None,
+    IReadOnlyList<Func<bool>> dropConditions = null,
     Dictionary<int, DropContext> extraDrops = null
 )
 {
@@ -26,7 +27,7 @@ internal sealed class DropContext(
     public int MinDropAmount { get; } = minDropAmount;
     public int MaxDropAmount { get; } = maxDropAmount;
     public DropChance.LuckType LuckType { get; } = luckType;
-    public DropProcessor.DropCondition Condition { get; } = dropCondition;
+    public IReadOnlyList<Func<bool>> DropConditions { get; } = dropConditions ?? [];
     public Dictionary<int, DropContext> ExtraDrops { get; } = extraDrops ?? [];
 }
 

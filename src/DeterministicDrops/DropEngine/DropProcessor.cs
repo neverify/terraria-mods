@@ -1,7 +1,5 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
-using Terraria;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 
@@ -89,21 +87,21 @@ internal static class DropProcessor
             new(ItemID.MechanicalEye),
             chanceDenominator: 2500,
             luckType: DropChance.LuckType.All,
-            dropCondition: DropCondition.NotDefeatedTheTwins
+            dropConditions: [DropCondition.NoneOf(Boss.Twins)]
         );
 
         var mechanicalWormDropContext = new DropContext(
             new(ItemID.MechanicalWorm),
             chanceDenominator: 2500,
             luckType: DropChance.LuckType.All,
-            dropCondition: DropCondition.NotDefeatedTheDestroyer
+            dropConditions: [DropCondition.NoneOf(Boss.Destroyer)]
         );
 
         var mechanicalSkullDropContext = new DropContext(
             new(ItemID.MechanicalSkull),
             chanceDenominator: 2500,
             luckType: DropChance.LuckType.All,
-            dropCondition: DropCondition.NotDefeatedSkeletronPrime
+            dropConditions: [DropCondition.NoneOf(Boss.SkeletronPrime)]
         );
 
         var result = ProcessDrop(mechanicalEyeDropContext, store);
@@ -160,43 +158,6 @@ internal static class DropProcessor
         }
     }
 
-    private static bool CanDrop(DropContext dropContext)
-    {
-        var condition = dropContext.Condition;
-
-        var player = Main.player[Main.myPlayer];
-
-        // csharpier-ignore-start
-        return (!condition.HasFlag(DropCondition.MasterMode) || Main.masterMode)
-            && (!condition.HasFlag(DropCondition.NotMasterMode) || !Main.masterMode)
-            && (!condition.HasFlag(DropCondition.Crimson) || WorldGen.crimson)
-            && (!condition.HasFlag(DropCondition.Corruption) || !WorldGen.crimson)
-            && (!condition.HasFlag(DropCondition.DemonHeart) || player.extraAccessory)
-            && (!condition.HasFlag(DropCondition.NoDemonHeart) || !player.extraAccessory)
-            && (!condition.HasFlag(DropCondition.CelebrationMK10) || Main.tenthAnniversaryWorld)
-            && (!condition.HasFlag(DropCondition.NotCelebrationMK10) || !Main.tenthAnniversaryWorld)
-            && (!condition.HasFlag(DropCondition.NoPortalGun) || !player.HasItem(ItemID.PortalGun))
-            && (!condition.HasFlag(DropCondition.NotDefeatedTheTwins) || !NPC.downedMechBoss1)
-            && (!condition.HasFlag(DropCondition.NotDefeatedTheDestroyer) || !NPC.downedMechBoss2)
-            && (!condition.HasFlag(DropCondition.NotDefeatedSkeletronPrime) || !NPC.downedMechBoss3);
-        // csharpier-ignore-end
-    }
-
-    [Flags]
-    public enum DropCondition
-    {
-        None = 0,
-        MasterMode = 1,
-        NotMasterMode = 1 << 1,
-        Crimson = 1 << 2,
-        Corruption = 1 << 3,
-        DemonHeart = 1 << 4,
-        NoDemonHeart = 1 << 5,
-        CelebrationMK10 = 1 << 6,
-        NotCelebrationMK10 = 1 << 7,
-        NoPortalGun = 1 << 8,
-        NotDefeatedTheTwins = 1 << 9,
-        NotDefeatedTheDestroyer = 1 << 10,
-        NotDefeatedSkeletronPrime = 1 << 11,
-    }
+    private static bool CanDrop(DropContext dropContext) =>
+        dropContext.DropConditions.All(condition => condition());
 }
