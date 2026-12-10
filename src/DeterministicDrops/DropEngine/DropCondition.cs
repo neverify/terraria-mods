@@ -28,6 +28,7 @@ internal enum PlayerState
 internal enum SpecialSeed
 {
     CelebrationMK10,
+    Remix,
 }
 
 internal enum PlayerItem
@@ -95,6 +96,7 @@ internal static class DropCondition
         (SpecialSeed)option switch
         {
             SpecialSeed.CelebrationMK10 => Main.tenthAnniversaryWorld,
+            SpecialSeed.Remix => Main.remixWorld,
             _ => throw new ArgumentOutOfRangeException(nameof(option), option, null),
         };
 

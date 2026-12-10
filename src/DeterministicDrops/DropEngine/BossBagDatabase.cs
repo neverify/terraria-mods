@@ -329,6 +329,7 @@ internal static class BossBagDatabase
             [
                 new(new(ItemID.ShinyStone)),
                 new(new(ItemID.Picksaw), chanceDenominator: 3),
+                new(new(ItemID.MobiusStrip), chanceDenominator: 6),
                 new(new(ItemID.GolemMask), chanceDenominator: 7),
                 new(new(ItemID.BeetleHusk), minDropAmount: 18, maxDropAmount: 23),
                 new(
@@ -368,7 +369,20 @@ internal static class BossBagDatabase
                         ItemID.Tsunami,
                         ItemID.EelWhip,
                         ItemID.Kraken,
-                    ])
+                    ]),
+                    dropConditions: [DropCondition.NoneOf(SpecialSeed.Remix)]
+                ),
+                new(
+                    new([
+                        ItemID.AquaScepter,
+                        ItemID.Flairon,
+                        ItemID.RazorbladeTyphoon,
+                        ItemID.TempestStaff,
+                        ItemID.Tsunami,
+                        ItemID.EelWhip,
+                        ItemID.Kraken,
+                    ]),
+                    dropConditions: [DropCondition.AllOf(SpecialSeed.Remix)]
                 ),
                 .. DevSets(),
             ]
