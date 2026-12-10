@@ -50,6 +50,12 @@ The progress threshold and item selection are randomized using the world seed, t
 
 The system supports almost all implementations of `IItemDropRule`, including normal drops and drops that select from multiple items, as well as their variants (luck, rerolls, conditions, extra drops, etc.). The average drop rate remains the same as in vanilla.
 
+### Conditions
+
+The drop engine supports arbitrary conditions through mods. The `DropCondition` class maps a set of `Enum` types to evaluation methods. The evaluation methods check the game state against an option to determine if it passes. The class contains factory methods which return functions that evaluate a list of conditions to determine if the overall drop condition is met.
+
+The drop condition system is generically typed, so any condition can be expressed by defining the options in an `Enum` and creating an appropriate evaluation method for those options.
+
 ### Treasure Bags
 
 Treasure Bags are opened by the `Player.OpenBossBag()` method. Unlike NPC drops, the contents of each bag are written directly into a large switch statement in that method, so they do not use the normal item drop rule system. Thus they have to be manually registered in the mod.
