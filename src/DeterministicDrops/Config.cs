@@ -4,7 +4,7 @@ namespace DeterministicDrops;
 
 public class Config : ModConfig
 {
-    public override int Version => 1;
+    public override int Version => 2;
 
     [
         Client,
@@ -20,6 +20,10 @@ public class Config : ModConfig
     ]
     public bool EnableDeterministicTreasureBags { get; set; } = true;
 
-    [Client, Label("Debug Logging"), Description("Log details for each drop attempt.")]
+    [
+        Client,
+        Label("Debug Logging"),
+        Description("Log internal state of the drop engine for each drop attempt.")
+    ]
     public bool DebugLogging { get; set; } = false;
 }
