@@ -6,6 +6,6 @@
   "description": "Select which ores are generated in your world during worldgen and when smashing altars.",
 
   "entry_dll": "SelectOres.dll",
-  "framework_version": "^0.4.1",
+  "framework_version": "^0.4.4",
   "terraria_version": "=1.4.5"
 }

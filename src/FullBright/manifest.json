@@ -6,6 +6,6 @@
   "description": "Force all tiles to render at a configured brightness.",
 
   "entry_dll": "FullBright.dll",
-  "framework_version": "^0.4.1",
+  "framework_version": "^0.4.4",
   "terraria_version": "=1.4.5"
 }

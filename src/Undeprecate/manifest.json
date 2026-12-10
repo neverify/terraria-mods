@@ -6,6 +6,6 @@
   "description": "Prevent Terraria from removing deprecated items.",
 
   "entry_dll": "Undeprecate.dll",
-  "framework_version": "^0.4.1",
+  "framework_version": "^0.4.4",
   "terraria_version": "=1.4.5"
 }

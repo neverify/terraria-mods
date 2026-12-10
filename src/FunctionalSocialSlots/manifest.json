@@ -6,6 +6,6 @@
   "description": "Make accessories and armor in social slots functional.",
 
   "entry_dll": "FunctionalSocialSlots.dll",
-  "framework_version": "^0.4.1",
+  "framework_version": "^0.4.4",
   "terraria_version": "=1.4.5"
 }

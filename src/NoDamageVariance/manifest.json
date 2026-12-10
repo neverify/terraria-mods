@@ -6,6 +6,6 @@
   "description": "Disable the ±15% damage variance for all sources of damage.",
 
   "entry_dll": "NoDamageVariance.dll",
-  "framework_version": "^0.4.1",
+  "framework_version": "^0.4.4",
   "terraria_version": "=1.4.5"
 }

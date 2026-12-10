@@ -6,6 +6,6 @@
   "description": "Show a configurable chat message when a rare item is dropped.",
 
   "entry_dll": "RareDropNotification.dll",
-  "framework_version": "^0.4.1",
+  "framework_version": "^0.4.4",
   "terraria_version": "=1.4.5"
 }

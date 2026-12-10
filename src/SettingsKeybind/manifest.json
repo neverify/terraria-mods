@@ -6,6 +6,6 @@
   "description": "Add a configurable keybind to toggle the settings menu.",
 
   "entry_dll": "SettingsKeybind.dll",
-  "framework_version": "^0.4.1",
+  "framework_version": "^0.4.4",
   "terraria_version": "=1.4.5"
 }

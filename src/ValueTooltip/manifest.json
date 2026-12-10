@@ -6,6 +6,6 @@
   "description": "Display the sell value of items in their tooltip even outside of shops.",
 
   "entry_dll": "ValueTooltip.dll",
-  "framework_version": "^0.4.1",
+  "framework_version": "^0.4.4",
   "terraria_version": "=1.4.5"
 }

@@ -6,6 +6,6 @@
   "description": "Increase the spawn rate of the Traveling Merchant and force certain items to always be sold.",
 
   "entry_dll": "BetterTravelingMerchant.dll",
-  "framework_version": "^0.4.1",
+  "framework_version": "^0.4.4",
   "terraria_version": "=1.4.5"
 }
