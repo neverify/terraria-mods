@@ -52,7 +52,7 @@ The system supports almost all implementations of `IItemDropRule`, including nor
 
 ### Conditions
 
-The drop engine supports arbitrary conditions through mods. The `DropCondition` class maps a set of `Enum` types to evaluation methods. The evaluation methods check the game state against an option to determine if it passes. The class contains factory methods which return functions that evaluate a list of conditions to determine if the overall drop condition is met.
+The drop engine supports arbitrary conditions for drops. The `DropCondition` class maps a set of `Enum` types to evaluation methods. The evaluation methods check the game state against an option to determine if it passes. The class contains factory methods which return functions that evaluate a list of conditions to determine if the overall drop condition is met.
 
 The drop condition system is generically typed, so any condition can be expressed by defining the options in an `Enum` and creating an appropriate evaluation method for those options.
 
