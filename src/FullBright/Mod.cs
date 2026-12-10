@@ -11,7 +11,7 @@ public class Mod : ModBase<Mod, Config>
         LightSmoothing.Update();
     }
 
-    public void OnConfigChanged()
+    public override void OnConfigChanged()
     {
         LightSmoothing.Update();
         LightingController.Refresh();

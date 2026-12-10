@@ -43,8 +43,7 @@ public abstract class ModBase<TMod, TConfig> : ModBase
 
     protected virtual void OnInitialize() { }
 
-    // Awaiting https://github.com/Inidar1/terraria-modder/issues/15.
-    // public virtual void OnConfigChanged() { }
+    public virtual void OnConfigChanged() { }
 
     public sealed override void Unload()
     {

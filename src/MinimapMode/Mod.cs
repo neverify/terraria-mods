@@ -17,6 +17,4 @@ public class Mod : ModBase<Mod, Config>, IModLifecycle
     public void OnContentReady(ModContext context) { }
 
     public void OnWorldUnload() { }
-
-    public void OnConfigChanged() { }
 }

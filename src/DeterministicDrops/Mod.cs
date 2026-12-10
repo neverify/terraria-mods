@@ -21,6 +21,4 @@ public class Mod : ModBase<Mod, Config>, IModLifecycle
         DropStateStore.Save();
         DropStateStore = null;
     }
-
-    public void OnConfigChanged() { }
 }
