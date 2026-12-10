@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Config option to enable debug logging.
+
+### Fixed
+
+- Outdated Treasure Bag contents for Golem and Duke Fishron
+- Duke Fishron Treasure Bag not dropping Aqua Sceptre instead of Bubble Gun in Remix worlds.
+
 ## [1.1.4] - 2026-09-18
 
 ### Changed
