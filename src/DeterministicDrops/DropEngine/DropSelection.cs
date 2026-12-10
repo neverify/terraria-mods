@@ -36,7 +36,14 @@ internal static class DropSelection
         short[] options = [.. Enumerable.Range(0, drop.Count).Select(i => (short)i)];
         rng.Shuffle(options);
 
-        int index = options[dropCycle % options.Length];
+        int selectionPosition = dropCycle % options.Length;
+
+        DropDebug.Current.ItemCycle = itemCycle;
+        DropDebug.Current.ItemCycleSize = options.Length;
+        DropDebug.Current.ItemSelectionPosition = selectionPosition;
+        DropDebug.Current.ItemSelectionOptions = options;
+
+        int index = options[selectionPosition];
         var itemIds = drop.Select(index);
 
         foreach (short itemId in itemIds)
@@ -60,6 +67,13 @@ internal static class DropSelection
         int[] amounts = [.. Enumerable.Range(minAmount, count)];
         rng.Shuffle(amounts);
 
-        return amounts[dropCycle % count];
+        int selectionPosition = dropCycle % count;
+
+        DropDebug.Current.AmountCycle = amountCycle;
+        DropDebug.Current.AmountCycleSize = amounts.Length;
+        DropDebug.Current.AmountSelectionPosition = selectionPosition;
+        DropDebug.Current.AmountSelectionOptions = amounts;
+
+        return amounts[selectionPosition];
     }
 }

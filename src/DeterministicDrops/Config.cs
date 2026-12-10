@@ -19,4 +19,7 @@ public class Config : ModConfig
         Description("Enable the deterministic item drop system for treasure bags.")
     ]
     public bool EnableDeterministicTreasureBags { get; set; } = true;
+
+    [Client, Label("Debug Logging"), Description("Log details for each drop attempt.")]
+    public bool DebugLogging { get; set; } = false;
 }

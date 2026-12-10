@@ -131,18 +131,18 @@ internal static class DropProcessor
 
         for (int i = 0; i < dropContext.DropAttemptCount; i++)
         {
+            using var dropDebug = DropDebug.Begin(dropContext);
+
             if (DropAttempt.TryAdvanceState(dropState, dropContext, gameContext, out int dropCycle))
             {
-                // Drop occurred, get the results.
                 var dropResults = DropSelection.GetDropResults(dropContext, gameContext, dropCycle);
-
                 foreach (var dropResult in dropResults)
                 {
                     // Get extra drops.
                     if (
                         dropContext.ExtraDrops.TryGetValue(
                             dropResult.ItemId,
-                            out DropContext extraDropContext
+                            out var extraDropContext
                         )
                     )
                     {
@@ -155,6 +155,8 @@ internal static class DropProcessor
                     yield return dropResult;
                 }
             }
+
+            dropDebug.Complete();
         }
     }
 

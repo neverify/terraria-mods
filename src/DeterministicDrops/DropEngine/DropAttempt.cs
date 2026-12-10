@@ -11,23 +11,30 @@ internal static class DropAttempt
         out int dropCycle
     )
     {
+        DropDebug.Current.DropCycle = dropState.NextDropCycle;
+        DropDebug.Current.ProgressBefore = dropState.DropProgress;
+
         double progress = DropChance.CalculateProgress(dropContext, gameContext);
         dropState.AddProgress(progress);
+        DropDebug.Current.ProgressAfter = dropState.DropProgress;
 
         double dropPosition = GetDropPosition(
             dropContext.Drop.Id,
             dropState.NextDropCycle,
             gameContext.WorldSeed
         );
+        DropDebug.Current.DropPosition = dropPosition;
 
         // No drop occurred.
         if (dropState.DropProgress < dropPosition)
         {
+            DropDebug.Current.Dropped = false;
             dropCycle = -1;
             return false;
         }
 
         // Drop occurred.
+        DropDebug.Current.Dropped = true;
         dropCycle = dropState.NextDropCycle;
         dropState.AdvanceCycle();
         return true;

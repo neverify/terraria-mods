@@ -4,7 +4,7 @@ namespace DeterministicDrops.DropEngine;
 
 internal static class DropChance
 {
-    private const int MaxDenominator = 2 * 10000;
+    private const int MaxDenominator = 10000;
 
     private static readonly double[] s_harmonicLut = CreateHarmonicLut();
 
@@ -24,14 +24,30 @@ internal static class DropChance
             gameContext.Luck,
             dropContext.LuckType
         );
+        DropDebug.Current.ChanceAfterLuck = chance;
+
         chance = ApplyRerolls(chance, dropContext.ChanceRollCount);
+        DropDebug.Current.ChanceAfterRerolls = chance;
 
         return chance;
     }
 
     private static double ApplyLuck(int numerator, int denominator, double luck, LuckType luckType)
     {
+        DropDebug.Current.PlayerLuck = luck;
+
         double baseChance = (double)numerator / denominator;
+        DropDebug.Current.BaseChance = baseChance;
+
+        double effectiveLuck = luckType switch
+        {
+            LuckType.None => 0.0,
+            LuckType.All => luck,
+            LuckType.Positive => Math.Max(0.0, luck),
+            LuckType.Negative => Math.Min(0.0, luck),
+            _ => 0.0,
+        };
+        DropDebug.Current.EffectiveLuck = effectiveLuck;
 
         if (denominator > MaxDenominator)
         {
@@ -41,15 +57,6 @@ internal static class DropChance
 
         if (baseChance >= 1.0)
             return 1.0;
-
-        luck = luckType switch
-        {
-            LuckType.None => 0.0,
-            LuckType.All => luck,
-            LuckType.Positive => Math.Max(0.0, luck),
-            LuckType.Negative => Math.Min(0.0, luck),
-            _ => 0.0,
-        };
 
         if (luck == 0.0)
             return baseChance;
@@ -62,7 +69,6 @@ internal static class DropChance
 
             double luckyChance = (s_harmonicLut[denominator - 1] - s_harmonicLut[min - 1]) / count;
             luckyChance *= numerator;
-
             return (baseChance * (1.0 - luck)) + (luckyChance * luck);
         }
         else
@@ -81,7 +87,7 @@ internal static class DropChance
 
     private static double[] CreateHarmonicLut()
     {
-        double[] harmonics = new double[MaxDenominator + 1];
+        double[] harmonics = new double[(MaxDenominator * 2) + 1];
 
         harmonics[0] = 0.0;
 
